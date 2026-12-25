@@ -3,271 +3,716 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08152d">
+
 <title>DATA PLUG GHANA | Buy Data Bundles</title>
 
 <style>
+:root {
+  --navy:#08152d;
+  --navy2:#102c54;
+  --gold:#f4bd48;
+  --bg:#f5f7fb;
+  --muted:#718096;
+  --border:#e5eaf2;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
 }
 
 body {
-    background: #f4f7fb;
-    color: #172033;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--navy);
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button,input,select {
+  font:inherit;
+}
+
+.topbar {
+  background:#050e20;
+  color:#dce5f4;
+  padding:10px 5%;
+  text-align:center;
+  font-size:12px;
 }
 
 header {
-    background: #071b35;
-    color: white;
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  background:var(--navy);
+  color:white;
+  padding:18px 5%;
+}
+
+.nav {
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
 
 .logo {
-    font-size: 21px;
-    font-weight: bold;
-    color: #ffd43b;
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:.5px;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 12px;
-    font-size: 13px;
+.logo span {
+  color:var(--gold);
+}
+
+.navlinks {
+  display:flex;
+  align-items:center;
+  gap:25px;
+  font-size:13px;
+}
+
+.navlinks a:hover {
+  color:var(--gold);
+}
+
+.navbutton {
+  background:var(--gold);
+  color:var(--navy);
+  padding:12px 18px;
+  border-radius:7px;
+  font-weight:bold;
+  font-size:13px;
 }
 
 .hero {
-    background: linear-gradient(135deg,#071b35,#0755a5);
-    color: white;
-    text-align: center;
-    padding: 65px 20px;
+  background:
+  radial-gradient(circle at 85% 20%,#244879 0,transparent 35%),
+  linear-gradient(120deg,#08152d,#102c54);
+  color:white;
+  padding:85px 5%;
+}
+
+.hero-inner {
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:45px;
+}
+
+.tag {
+  display:inline-block;
+  color:var(--gold);
+  border:1px solid #826a35;
+  padding:9px 14px;
+  border-radius:30px;
+  font-size:12px;
+  margin-bottom:22px;
 }
 
 .hero h1 {
-    font-size: 34px;
-    margin-bottom: 15px;
+  font-size:clamp(36px,5vw,60px);
+  line-height:1.12;
+  margin-bottom:20px;
+}
+
+.hero h1 span {
+  color:var(--gold);
 }
 
 .hero p {
-    color: #dce8f7;
-    line-height: 1.7;
-    margin-bottom: 25px;
+  color:#c4d0e2;
+  line-height:1.8;
+  max-width:520px;
 }
 
-.btn {
-    display: inline-block;
-    background: #ffd43b;
-    color: #071b35;
-    padding: 14px 25px;
-    border-radius: 7px;
-    text-decoration: none;
-    font-weight: bold;
+.hero-buttons {
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:30px;
 }
 
-section {
-    padding: 45px 18px;
+.primary-btn,.secondary-btn {
+  display:inline-block;
+  padding:15px 22px;
+  border-radius:7px;
+  font-weight:bold;
+  font-size:14px;
 }
 
-.section-title {
-    text-align: center;
-    margin-bottom: 30px;
+.primary-btn {
+  background:var(--gold);
+  color:var(--navy);
 }
 
-.section-title h2 {
-    font-size: 26px;
-    color: #071b35;
-    margin-bottom: 10px;
+.secondary-btn {
+  border:1px solid #8da1be;
+  color:white;
 }
 
-.networks {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 12px;
-    max-width: 750px;
-    margin: auto;
+.hero-card {
+  background:#ffffff12;
+  border:1px solid #ffffff25;
+  padding:30px;
+  border-radius:18px;
 }
 
-.network {
-    background: white;
-    padding: 22px 8px;
-    text-align: center;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px #00000010;
-    font-weight: bold;
+.hero-card h3 {
+  font-size:19px;
+  margin-bottom:20px;
 }
 
-.network span {
-    display: block;
-    margin-top: 8px;
-    font-size: 13px;
-    color: #64748b;
+.network-row {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:#ffffff12;
+  border-radius:10px;
+  padding:15px;
+  margin-top:12px;
 }
 
-.buy-box {
-    background: white;
-    max-width: 550px;
-    margin: auto;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px #00000010;
+.network-row strong {
+  color:white;
+}
+
+.network-row small {
+  display:block;
+  color:#c4d0e2;
+  margin-top:5px;
+  font-size:11px;
+}
+
+.brand-logo {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 18px;
+  height:80px;
+  width:120px;
+  border-radius:12px;
+  font-weight:900;
+  font-size:23px;
+}
+
+.mtn-logo {
+  background:#ffcc00;
+  color:#111;
+  border-radius:50%;
+  width:85px;
+  height:85px;
+}
+
+.telecel-logo {
+  background:#ed1c2e;
+  color:white;
+  font-size:19px;
+}
+
+.airtel-logo {
+  background:white;
+  color:#e21d35;
+  border:2px solid #e21d35;
+  font-size:17px;
+}
+
+.network-row .brand-logo {
+  width:65px;
+  height:48px;
+  margin:0;
+  font-size:14px;
+  border-radius:8px;
+}
+
+.section {
+  max-width:1200px;
+  margin:auto;
+  padding:65px 5%;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.section-heading h2 {
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.network-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.network-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:30px 20px;
+  text-align:center;
+  box-shadow:0 8px 25px #08152d08;
+  transition:.25s;
+}
+
+.network-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 12px 30px #08152d18;
+}
+
+.network-card h3 {
+  margin-bottom:10px;
+  font-size:19px;
+}
+
+.network-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.mtn-card {
+  border-top:5px solid #ffcc00;
+}
+
+.telecel-card {
+  border-top:5px solid #ed1c2e;
+}
+
+.airtel-card {
+  border-top:5px solid #e21d35;
+}
+
+.order-section {
+  background:white;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.order-box {
+  max-width:650px;
+  margin:auto;
+  background:white;
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 10px 35px #08152d0b;
+}
+
+.order-box h2 {
+  margin-bottom:10px;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:25px;
+  line-height:1.6;
 }
 
 label {
-    display: block;
-    margin: 17px 0 8px;
-    font-weight: bold;
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:17px 0 8px;
 }
 
-input, select {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #d5dce5;
-    border-radius: 7px;
-    font-size: 15px;
-    background: white;
+input,select {
+  width:100%;
+  padding:14px;
+  border:1px solid #dce2ec;
+  border-radius:8px;
+  outline:none;
+  background:white;
 }
 
-.buy-button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 22px;
-    background: #0755a5;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    font-size: 16px;
-    font-weight: bold;
+input:focus,select:focus {
+  border-color:#b68a2e;
 }
 
-.features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-    gap: 18px;
-    max-width: 950px;
-    margin: auto;
+.order-btn {
+  width:100%;
+  padding:15px;
+  margin-top:24px;
+  border:0;
+  border-radius:8px;
+  background:var(--navy);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-.feature {
-    background: white;
-    padding: 25px;
-    text-align: center;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px #00000010;
+.info-note {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:12px;
+  line-height:1.6;
 }
 
-.feature h3 {
-    color: #0755a5;
-    margin-bottom: 12px;
+.agent-area {
+  background:var(--navy);
+  color:white;
+  padding:70px 5%;
+  text-align:center;
 }
 
-.agent {
-    background: #071b35;
-    color: white;
-    text-align: center;
-    padding: 55px 20px;
+.agent-area h2 {
+  font-size:30px;
+  margin-bottom:15px;
 }
 
-.agent h2 {
-    font-size: 28px;
-    margin-bottom: 15px;
+.agent-area > p {
+  color:#c5d0e1;
+  line-height:1.7;
+  max-width:650px;
+  margin:auto;
 }
 
-.agent p {
-    line-height: 1.8;
-    margin-bottom: 25px;
+.agent-features {
+  max-width:1050px;
+  margin:35px auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.agent-feature {
+  background:#ffffff10;
+  border:1px solid #ffffff20;
+  padding:24px;
+  border-radius:12px;
+}
+
+.agent-feature h3 {
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+.agent-feature p {
+  color:#c5d0e1;
+  font-size:13px;
+  line-height:1.7;
 }
 
 footer {
-    background: #041326;
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
-    line-height: 2;
+  background:#050e20;
+  color:white;
+  padding:40px 5%;
+  text-align:center;
 }
 
-@media(max-width:500px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
+footer .logo {
+  margin-bottom:15px;
+}
 
-    nav a {
-        margin: 0 5px;
-    }
+footer p {
+  color:#b9c5d7;
+  font-size:13px;
+  line-height:2;
+}
 
-    .hero h1 {
-        font-size: 29px;
-    }
+footer a {
+  color:var(--gold);
+}
+
+@media(max-width:800px) {
+  .hero-inner {
+    grid-template-columns:1fr;
+  }
+
+  .navlinks {
+    display:none;
+  }
+
+  .network-grid,
+  .agent-features {
+    grid-template-columns:1fr;
+  }
+
+  .hero {
+    padding:60px 6%;
+  }
+
+  .section {
+    padding:50px 6%;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div class="topbar">
+DATA PLUG GHANA — Accessing internet at your own comfort zone.
+</div>
+
 <header>
-    <div class="logo">DATA PLUG GHANA</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#buy">Buy Data</a>
-        <a href="#agents">Agents</a>
-    </nav>
+<nav class="nav">
+
+<div class="logo">DATA PLUG <span>GHANA</span></div>
+
+<div class="navlinks">
+<a href="#home">Home</a>
+<a href="#networks">Networks</a>
+<a href="#shop">Buy Data</a>
+<a href="#agents">Become an Agent</a>
+</div>
+
+<a class="navbutton" href="#shop">Buy Data</a>
+
+</nav>
 </header>
 
-<div class="hero" id="home">
-    <h1>Welcome to DATA PLUG GHANA</h1>
-    <p>
-        Your trusted destination for affordable data bundles.
-        Enjoy convenient and reliable internet services
-        at your own comfort zone.
-    </p>
-    <a href="#buy" class="btn">BUY DATA NOW</a></div>
+<section class="hero" id="home">
 
-<section id="buy">
+<div class="hero-inner">
+
+<div>
+
+<div class="tag">YOUR TRUSTED DATA BUNDLE PLATFORM</div>
+
+<h1>
+Your Data.<br>
+Your Network.<br>
+<span>Your Convenience.</span>
+</h1>
+
+<p>
+Welcome to DATA PLUG GHANA. Purchase data bundles,
+manage your orders and grow your own data business
+through our agent network.
+</p>
+
+<div class="hero-buttons">
+<a href="#shop" class="primary-btn">Explore Data Bundles</a>
+<a href="#agents" class="secondary-btn">Become an Agent</a>
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<h3>Choose Your Network</h3>
+
+<div class="network-row">
+<div class="brand-logo mtn-logo">MTN</div>
+<div>
+<strong>MTN Ghana</strong>
+<small>Mobile data bundles</small>
+</div>
+</div>
+
+<div class="network-row">
+<div class="brand-logo telecel-logo">telecel</div>
+<div>
+<strong>Telecel Ghana</strong>
+<small>Mobile data bundles</small>
+</div>
+</div>
+
+<div class="network-row">
+<div class="brand-logo airtel-logo">airtelTigo</div>
+<div>
+<strong>AirtelTigo</strong>
+<small>Mobile data bundles</small>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="section" id="networks">
+
+<div class="section-heading">
+<h2>Our Networks</h2>
+<p>Choose your preferred mobile network.</p>
+</div>
+
+<div class="network-grid">
+
+<div class="network-card mtn-card">
+<div class="brand-logo mtn-logo">MTN</div>
+<h3>MTN Ghana</h3>
+<p>Explore available MTN data bundles.</p>
+</div>
+
+<div class="network-card telecel-card">
+<div class="brand-logo telecel-logo">telecel</div>
+<h3>Telecel Ghana</h3>
+<p>Explore available Telecel data bundles.</p>
+</div>
+
+<div class="network-card airtel-card">
+<div class="brand-logo airtel-logo">airtelTigo</div>
+<h3>AirtelTigo</h3>
+<p>Explore available AirtelTigo data bundles.</p>
+</div>
+
+</div>
+</section>
+
+<section class="order-section" id="shop">
+
+<div class="section">
+
+<div class="section-heading">
 <h2>Buy Data Bundles</h2>
-<p>Choose your preferred network.</p>
+<p>Choose your network and enter the recipient details.</p>
+</div>
 
-<select id="network">
-<option value="">Select Network</option>
+<div class="order-box">
+
+<h2>Place Your Order</h2>
+
+<p class="subtitle">
+Choose your preferred network and data size.
+</p>
+
+<form id="orderForm">
+
+<label>Select Network</label>
+
+<select id="network" required>
+<option value="">Choose network</option>
 <option>MTN</option>
 <option>Telecel</option>
 <option>AirtelTigo</option>
 </select>
 
-<br><br>
+<label>Recipient Phone Number</label>
 
-<input type="tel" placeholder="Enter phone number">
+<input
+type="tel"
+id="phone"
+placeholder="e.g. 0241234567"
+pattern="[0-9]{10}"
+maxlength="10"
+required
+>
 
-<br><br>
+<label>Select Bundle</label>
 
-<select id="bundle">
-<option value="">Select Data Bundle</option>
+<select id="bundle" required>
+<option value="">Choose data size</option>
 <option>1GB</option>
 <option>2GB</option>
 <option>3GB</option>
+<option>4GB</option>
 <option>5GB</option>
+<option>6GB</option>
+<option>8GB</option>
 <option>10GB</option>
+<option>15GB</option>
 <option>20GB</option>
+<option>25GB</option>
+<option>30GB</option>
+<option>40GB</option>
 <option>50GB</option>
+<option>100GB</option>
 </select>
 
-<br><br>
-<button>Continue</button>
+<button class="order-btn" type="submit">
+Continue
+</button>
+
+<p class="info-note">
+The ordering system will be connected to secure payments
+and the authorised data supplier before real orders are accepted.
+</p>
+
+</form>
+
+</div>
+</div>
 </section>
 
-<section id="agents">
-<h2>Become a Sub-Agent</h2>
-<p>Grow your data business with DATA PLUG GHANA.</p>
-<button>Join as an Agent</button>
+<section class="agent-area" id="agents">
+
+<h2>Build Your Own Data Business</h2>
+
+<p>
+Join DATA PLUG GHANA as an agent. Manage your own store,
+customise your prices and grow your own network of sub-agents.
+</p>
+
+<div class="agent-features">
+
+<div class="agent-feature">
+<h3>Personal Store</h3>
+<p>Get your own store link to share with customers.</p>
+</div>
+
+<div class="agent-feature">
+<h3>Flexible Pricing</h3>
+<p>Set your selling prices and manage your profit.</p>
+</div>
+
+<div class="agent-feature">
+<h3>Sub-Agent Network</h3>
+<p>Recruit and manage your own sub-agents.</p>
+</div>
+
+</div>
+
+<a href="https://wa.me/233207134681"
+class="primary-btn">
+Contact Us to Become an Agent
+</a>
+
 </section>
 
 <footer>
-<p>DATA PLUG GHANA</p>
+
+<div class="logo">DATA PLUG <span>GHANA</span></div>
+
 <p>Accessing internet at your own comfort zone.</p>
+
+<p>WhatsApp Support: 0207134681</p>
+
+<p>
+<a href="https://wa.me/233207134681">
+Chat with us on WhatsApp
+</a>
+</p>
+
+<p>© 2026 DATA PLUG GHANA. All rights reserved.</p>
+
 </footer>
+
+<script>
+document.getElementById("orderForm")
+.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+alert(
+"Thank you for choosing DATA PLUG GHANA. " +
+"Our secure ordering system is still being connected."
+);
+
+});
+</script>
 
 </body>
 </html>
