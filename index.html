@@ -726,5 +726,92 @@ const supabaseClient = window.supabase.createClient(
 
 console.log("DATA PLUG GHANA connected!");
 </script>
+  <section id="customer-registration">
+  <h2>Create Your DATA PLUG GHANA Account</h2>
+  <p>Register to start purchasing data bundles.</p>
+
+  <form id="registerForm">
+    <input
+      type="text"
+      id="fullName"
+      placeholder="Full Name"
+      required
+    >
+
+    <input
+      type="tel"
+      id="phone"
+      placeholder="Phone Number"
+      required
+    >
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Email Address"
+      required
+    >
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Password"
+      required
+      minlength="8"
+    >
+
+    <input
+      type="password"
+      id="confirmPassword"
+      placeholder="Confirm Password"
+      required
+      minlength="8"
+    >
+
+    <button type="submit">Create Account</button>
+
+    <p id="registerMessage"></p>
+  </form>
+</section>
+
+<script>
+document.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("registerMessage");
+
+  if (password !== confirmPassword) {
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  message.textContent = "Creating your account...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: fullName,
+        phone: phone
+      }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent =
+    "Registration successful! Check your email if verification is required.";
+});
+</script>
 </body>
 </html>
